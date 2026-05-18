@@ -1,0 +1,22 @@
+Запуск базового кода:
+CTRL + ALT + N
+
+Создание статической библиотеки:
+1) Создать 2 файла с расширениями .с и .h в папке math_lib(math_lib\vector_operations.c и math_lib\vector_operations.h)
+2) Скомпилировать все файлы .c: gcc -c .\math_lib\vector_operations.c -o .\math_lib\vector_operations.o 
+3) Создать статическую библиотеку: ar r libmath.a .\math_lib\vector_operations.o
+4) Переместить в текущую папку: move libmath.a D:\Education\University\Python\C\project\
+4) Скомпилировать с библиотекой: gcc test.c -o static -I. -L. -lmath (-L и дальше путь к библиотеке; тк архив находится в этой же папке пишем точку) (-lmas -указание на определенные библиотеки без lib_.c)
+5) Запуск: ./static
+
+Создание динамиской библиотеки:
+2) Скомпилировать все файлы .c: gcc -c -FPIC math_lib\matrix_operations.c -o .\math_lib\dym_math_lib.o
+3) Создать динам библ: gcc -shared -o libdymmath.so .\math_lib\dym_math_lib.o (lib_.so - обязательно)
+4) gcc matrix_test.c -o dynamic -I. -L. -l:libdymmath.so
+5) Запуск: ./dynamic
+
+
+Отличия между библиотеками:
+1) При изменении названия статической библиотеки libmath.a -> _libmath.a исполняемый файл app.exe запуститься без ошибок
+2) Динамическая библиотека весит меньше
+3) Динамическая библиотека моментально применяет изменения файлов
